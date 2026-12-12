@@ -1,0 +1,359 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    }
+
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 0%, #173e3a 0%, transparent 55%),
+        linear-gradient(180deg, #071b20 0%, #07111d 55%, #030910 100%);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 15% 20%, #1b665044 0%, transparent 35%),
+        radial-gradient(circle at 85% 15%, #b58b3520 0%, transparent 30%),
+        radial-gradient(circle at 50% 75%, #14504430 0%, transparent 45%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+
+.logo {
+font-size: 25px;
+font-weight: 700;
+letter-spacing: 5px;
+color: #e7c778;
+}
+
+.logo span {
+color: #d84b4b;
+}
+
+.nav-title {
+font-size: 11px;
+letter-spacing: 4px;
+color: #c5b98e;
+}
+
+.hero {
+text-align: center;
+padding: 75px 20px 30px;
+position: relative;
+z-index: 2;
+}
+
+.badge {
+display: inline-block;
+border: 1px solid #d6b76b66;
+border-radius: 30px;
+padding: 11px 25px;
+color: #e4c77f;
+font-size: 10px;
+letter-spacing: 3px;
+margin-bottom: 30px;
+}
+
+h1 {
+font-family: 'Cinzel', serif;
+font-size: clamp(55px, 9vw, 105px);
+line-height: 1.05;
+letter-spacing: 8px;
+color: #f8f0dc;
+text-shadow: 0 0 40px #d7b66b35;
+}
+
+h1 span {
+color: #e5c476;
+}
+
+.subtitle {
+margin-top: 22px;
+color: #aebdc0;
+font-size: 14px;
+letter-spacing: 2px;
+}
+
+.christmas-tree {
+margin: 35px auto;
+position: relative;
+width: fit-content;
+animation: treeGlow 3s infinite alternate;
+}
+
+.tree {
+font-size: 135px;
+filter: drop-shadow(0 0 25px #30b97955);
+}
+
+.star {
+color: #ffdc75;
+font-size: 35px;
+position: absolute;
+top: -10px;
+left: 50%;
+transform: translateX(-50%);
+animation: starGlow 1.5s infinite alternate;
+}
+
+@keyframes treeGlow {
+from { transform: scale(1); }
+to { transform: scale(1.07); }
+}
+
+@keyframes starGlow {
+from { text-shadow: 0 0 5px gold; }
+to { text-shadow: 0 0 25px gold; }
+}
+.countdown-box {
+margin: 25px auto;
+}
+
+.countdown-box p {
+color: #d6bd7d;
+font-size: 10px;
+letter-spacing: 4px;
+margin-bottom: 15px;
+}
+
+#countdown {
+color: white;
+font-size: 22px;
+font-weight: 300;
+letter-spacing: 2px;
+}
+
+#giftBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 35px;
+    padding: 18px 42px;
+
+    background: linear-gradient(
+        135deg,
+        #b58b3c,
+        #f8e4a6,
+        #c49a48
+    );
+
+    color: #101820;
+    border: 1px solid #f8e4a6;
+    border-radius: 50px;
+
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 20px #d9b45d35,
+        inset 0 1px 2px #ffffff80;
+
+    transition: all 0.4s ease;
+}
+
+#giftBtn:hover:not(:disabled) {
+    transform: translateY(-6px) scale(1.04);
+
+    box-shadow:
+        0 12px 35px #d9b45d65,
+        0 0 25px #e7c77830;
+}
+
+#giftBtn:active {
+    transform: scale(0.96);
+}
+
+#giftBtn:disabled {
+    opacity: 0.7;
+    cursor: default;
+    transform: none;
+}
+
+.gift-message {
+    display: none;
+    max-width: 420px;
+    margin: 35px auto;
+    padding: 40px 30px;
+    border: 1px solid #d9b45d80;
+    border-radius: 22px;
+    background: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.08),
+        rgba(255,255,255,0.02)
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+        0 15px 50px rgba(0,0,0,0.3),
+        0 0 35px #d9b45d15;
+    animation: showMessage 1s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.gift-message h2 {
+    color: #f3dfa2;
+    margin-bottom: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    text-shadow: 0 0 20px #e7c77835;
+}
+
+.gift-message p {
+    color: #d0d9d8;
+    margin: 12px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.gift-message h2 {
+color: #e7c778;
+margin-bottom: 15px;
+font-family: 'Cinzel', serif;
+}
+
+.gift-message p {
+color: #c7d0d0;
+margin: 8px;
+}
+
+@keyframes showMessage {
+from {
+opacity: 0;
+transform: translateY(25px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+footer {
+text-align: center;
+padding: 40px 15px;
+color: #667a7e;
+font-size: 10px;
+letter-spacing: 3px;
+}
+
+.snowflake {
+position: fixed;
+top: -20px;
+color: white;
+pointer-events: none;
+z-index: 1;
+animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+to {
+transform: translateY(110vh) rotate(360deg);
+}
+}
+@media (max-width: 600px) {
+
+.navbar {
+    padding: 22px 5%;
+}
+.nav-title {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+.hero {
+    padding-top: 65px;
+}
+h1 {
+    letter-spacing: 3px;
+}
+.subtitle {
+    font-size: 11px;
+    line-height: 1.8;
+}
+#countdown {
+    font-size: 16px;
+}
+
+}/* COUNTDOWN PREMIUM DESIGN */
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.time-box {
+    width: 105px;
+    height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(231, 199, 120, 0.35);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    transition: 0.3s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-7px);
+    border-color: #e7c778;
+    box-shadow: 0 10px 30px #d9b45d25;
+}
+
+.time-box span {
+    font-family: 'Cinzel', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #f3dfa2;
+}
+
+.time-box small {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #aebdc0;
+}
+
+/* MOBILE COUNTDOWN */
+
+@media (max-width: 600px) {
+    .countdown-container {
+        gap: 8px;
+    }
+
+    .time-box {
+        width: 75px;
+        height: 85px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    .time-box small {
+        font-size: 8px;
+    }
+}
